@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time PoW Demo</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <h1>실시간 PoW 검증기</h1>
+        <p class="description">
+          숫자 데이터와 내가 시도할 nonce를 입력하면 내 hash를 실시간으로 검사합니다.
+          동시에 아래에서 프로그램이 현재 난이도의 정답 nonce를 자동으로 찾습니다.
+        </p>
+
+        <div class="inputs">
+          <label>
+            숫자 데이터
+            <input id="numberInput" type="number" step="1" value="100">
+          </label>
+          <label>
+            내가 시도할 Nonce
+            <input id="nonceInput" type="number" min="0" step="1" value="0">
+          </label>
+        </div>
+
+        <button id="resetButton" type="button">예시값과 난이도 초기화</button>
+
+        <div class="live-grid">
+          <section class="box">
+            <h2>내가 입력한 nonce 검사</h2>
+            <div class="result-row">
+              <span class="label">현재 블록 번호</span>
+              <strong id="currentBlockIndexOutput"></strong>
+            </div>
+            <div class="result-row">
+              <span class="label">Previous Hash</span>
+              <code id="previousHashOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">현재 난이도</span>
+              <strong id="currentDifficultyOutput"></strong>
+            </div>
+            <div class="result-row">
+              <span class="label">목표 조건</span>
+              <code id="targetOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">검사 문자열</span>
+              <code id="payloadOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">내 hash</span>
+              <code id="hashOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">검증 결과</span>
+              <strong id="statusOutput" class="status"></strong>
+            </div>
+            <button id="finalizeButton" type="button" disabled>이 nonce로 블록 확정</button>
+            <div class="result-row">
+              <span class="label">진행 상태</span>
+              <span id="roundMessageOutput"></span>
+            </div>
+          </section>
+
+          <section class="box">
+            <h2>프로그램이 찾은 정답</h2>
+            <div class="result-row">
+              <span class="label">채굴 상태</span>
+              <strong id="miningStatusOutput"></strong>
+            </div>
+            <div class="result-row">
+              <span class="label">정답 nonce</span>
+              <code id="answerNonceOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">정답 hash</span>
+              <code id="answerHashOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">시도 횟수</span>
+              <code id="answerAttemptsOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">걸린 시간</span>
+              <code id="answerTimeOutput"></code>
+            </div>
+            <div class="result-row">
+              <span class="label">다음 라운드 난이도</span>
+              <strong id="nextDifficultyOutput"></strong>
+            </div>
+            <div class="result-row">
+              <span class="label">난이도 조정 이유</span>
+              <span id="adjustmentOutput"></span>
+            </div>
+          </section>
+        </div>
+
+        <section class="box">
+          <h2>확정된 블록</h2>
+          <div id="chainOutput" class="chain-list"></div>
+        </section>
+
+        <p class="hint">
+          설명용 단순화 규칙입니다.
+          정답을 너무 빨리 찾으면 다음 라운드 난이도는 올라가고, 너무 오래 걸리면 내려갑니다.
+          실제 블록체인은 여러 블록을 묶어서 더 천천히 조정하지만, 여기서는 발표용으로 매 데이터마다 조정합니다.
+        </p>
+      </section>
+    </main>
+
+    <script src="./pow_core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>
